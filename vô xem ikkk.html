@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Em có yêu anh ko?</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#fde8ef;--bg2:#f9d3e0;--ink:#b0305a;--yes:#6cc79a;--no:#e0485f;--card:#fff7fa;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+:root:not([data-theme="light"]){color-scheme:light}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg1:#2a1620;--bg2:#3a1c2b;--ink:#ff9cbc;--yes:#4fae82;--no:#d8445a;--card:#4a2434;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg1:#2a1620;--bg2:#3a1c2b;--ink:#ff9cbc;--yes:#4fae82;--no:#d8445a;--card:#4a2434;color-scheme:dark}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(circle at 50% 30%,var(--bg1),var(--bg2));color:var(--ink);
+  font-family:"Baloo 2",system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}
+.stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center}
+.hidden{display:none}
+svg.cat{width:150px;height:auto}
+h1{margin:0;font-size:clamp(22px,6vw,34px);font-weight:800}
+.btns{display:flex;gap:22px;align-items:center;justify-content:center;min-height:120px}
+button{font:inherit;font-weight:800;border:0;border-radius:14px;color:#fff;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#yes{background:var(--yes);padding:10px 30px;font-size:22px;transition:transform .2s}
+#no{background:var(--no);padding:10px 26px;font-size:20px;transition:left .25s,top .25s}
+#no.run{position:fixed}
+.big{font-size:clamp(44px,15vw,96px);font-weight:800;line-height:1;margin:6px 0;animation:pop .7s cubic-bezier(.3,1.6,.5,1) both}
+.card{background:var(--card);border-radius:22px;padding:18px 28px;box-shadow:0 8px 30px rgba(176,48,90,.18)}
+.hearts span{position:fixed;bottom:-30px;animation:up linear forwards;pointer-events:none}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.big{animation:none}.hearts{display:none}}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+
+<section class="stage" id="ask">
+  <svg class="cat" viewBox="0 0 120 110" aria-hidden="true">
+    <path d="M20 40 L26 10 L48 28Z M100 40 L94 10 L72 28Z" fill="#fff" stroke="#8a5a6a" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="62" rx="44" ry="38" fill="#fff" stroke="#8a5a6a" stroke-width="3"/>
+    <circle cx="36" cy="70" r="8" fill="#ffb3c6" opacity=".7"/><circle cx="84" cy="70" r="8" fill="#ffb3c6" opacity=".7"/>
+    <ellipse cx="42" cy="68" rx="12" ry="9" fill="#fff" stroke="#8a5a6a" stroke-width="3"/>
+    <ellipse cx="78" cy="68" rx="12" ry="9" fill="#fff" stroke="#8a5a6a" stroke-width="3"/>
+    <path d="M44 52 q0 -4 4 -4 M76 52 q0 -4 -4 -4" stroke="#8a5a6a" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </svg>
+  <h1 id="msg">Em có yêu anh kh?</h1>
+  <div class="btns">
+    <button id="yes">YES</button>
+    <button id="no">NO</button>
+  </div>
+</section>
+
+<section class="stage hidden" id="done">
+  <svg class="cat" viewBox="0 0 120 110" aria-hidden="true">
+    <path d="M20 40 L26 10 L48 28Z M100 40 L94 10 L72 28Z" fill="#fff" stroke="#8a5a6a" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="62" rx="44" ry="38" fill="#fff" stroke="#8a5a6a" stroke-width="3"/>
+    <circle cx="36" cy="70" r="8" fill="#ffb3c6" opacity=".7"/><circle cx="84" cy="70" r="8" fill="#ffb3c6" opacity=".7"/>
+    <path d="M36 58 q6 -7 12 0 M72 58 q6 -7 12 0" stroke="#8a5a6a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M52 76 q8 8 16 0" stroke="#8a5a6a" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M60 104 C30 84 40 66 60 80 C80 66 90 84 60 104Z" fill="#ff5c8a" stroke="#c23a64" stroke-width="2.5"/>
+  </svg>
+  <h1>tôi biết em iu tôi mờ 💕</h1>
+  <div class="card"><div class="big">I love you 3000</div></div>
+</section>
+
+<script>
+(function(){
+  var yes=document.getElementById('yes'),no=document.getElementById('no'),msg=document.getElementById('msg');
+  var lines=["Khoan… em chắc chưa? 🥺","Không đúng rồi nha…","Nghiêm túc đi mà…","Em đùa anh hoài vậy…","Thôi bấm YES đi mà 😭"];
+  var n=0,scale=1;
+  function dodge(e){
+    if(e&&e.preventDefault)e.preventDefault();
+    n++;scale=Math.min(scale+0.35,5);
+    yes.style.transform='scale('+scale+')';
+    msg.textContent=lines[Math.min(n-1,lines.length-1)];
+    var w=no.offsetWidth,h=no.offsetHeight;
+    var x=Math.random()*(window.innerWidth-w-20)+10,y=Math.random()*(window.innerHeight-h-20)+10;
+    no.classList.add('run');no.style.left=x+'px';no.style.top=y+'px';
+  }
+  no.addEventListener('pointerenter',dodge);
+  no.addEventListener('click',dodge);
+  yes.addEventListener('click',function(){
+    document.getElementById('ask').classList.add('hidden');
+    document.getElementById('done').classList.remove('hidden');
+    var box=document.getElementById('hearts'),icons=['💗','💕','💖','💘'];
+    for(var i=0;i<28;i++){
+      var s=document.createElement('span');
+      s.textContent=icons[i%4];
+      s.style.left=Math.random()*100+'vw';
+      s.style.fontSize=(16+Math.random()*22)+'px';
+      s.style.animationDuration=(3+Math.random()*3)+'s';
+      s.style.animationDelay=(Math.random()*1.5)+'s';
+      box.appendChild(s);
+    }
+  });
+})();
+</script>
+</body>
+</html>
